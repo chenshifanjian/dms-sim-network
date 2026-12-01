@@ -6,6 +6,7 @@ import qs.Modals.Common
 import qs.Modules.Plugins
 import qs.Services
 import qs.Widgets
+import qs.DCommon.Widgets
 import "./components"
 
 PluginComponent {
@@ -137,7 +138,7 @@ PluginComponent {
         Row {
             spacing: Theme.spacingS
 
-            DankIcon {
+            DIcon {
                 name: backend && backend.modems.length > 0 && backend.wwanEnabled
                       ? "signal_cellular_alt" : "signal_cellular_off"
                 size: Theme.iconSize - 6
@@ -178,7 +179,7 @@ PluginComponent {
             // NOTE: PopoutComponent has no popoutHeight — that lives on the
             // plugin root, and reading it off the component yields undefined
             // (NaN height => the popout renders nothing).
-            DankFlickable {
+            DFlickable {
                 width: parent.width
                 height: Math.max(200, (root.popoutHeight || 640)
                                  - barPopout.headerHeight - barPopout.detailsHeight)
@@ -222,7 +223,7 @@ PluginComponent {
             radius: Theme.cornerRadius
             color: Theme.surfaceContainerHigh
 
-            DankFlickable {
+            DFlickable {
                 id: ccScroll
                 anchors.fill: parent
                 anchors.margins: Theme.spacingM
@@ -245,7 +246,7 @@ PluginComponent {
     }
 
     // ── Add-profile dialog ────────────────────────────────────────────────
-    DankModal {
+    DModal {
         id: addProfileModal
 
         layerNamespace: "dms:sim-network-add-profile"
@@ -291,7 +292,7 @@ PluginComponent {
                             font.pixelSize: Theme.fontSizeLarge
                             font.weight: Font.Medium
                         }
-                        DankActionButton {
+                        DActionButton {
                             iconName: "close"
                             onClicked: root.closeAddDialog()
                         }
@@ -301,7 +302,7 @@ PluginComponent {
                         width: parent.width
                         spacing: Theme.spacingXS
                         StyledText { text: "档案名称"; color: Theme.surfaceText }
-                        DankTextField {
+                        DTextField {
                             id: profileNameInput
                             width: parent.width
                             placeholderText: "中国移动"
@@ -314,7 +315,7 @@ PluginComponent {
                         width: parent.width
                         spacing: Theme.spacingXS
                         StyledText { text: "APN"; color: Theme.surfaceText }
-                        DankTextField {
+                        DTextField {
                             width: parent.width
                             placeholderText: "cmnet"
                             enabled: !root.newProfileAutoConfig
@@ -323,7 +324,7 @@ PluginComponent {
                         }
                     }
 
-                    DankToggle {
+                    DToggle {
                         width: parent.width
                         text: "自动 APN 配置"
                         checked: root.newProfileAutoConfig
@@ -338,7 +339,7 @@ PluginComponent {
                             Layout.fillWidth: true
                             spacing: Theme.spacingXS
                             StyledText { text: "用户名"; color: Theme.surfaceText }
-                            DankTextField {
+                            DTextField {
                                 width: parent.width
                                 placeholderText: "可选"
                                 enabled: !root.newProfileAutoConfig
@@ -351,7 +352,7 @@ PluginComponent {
                             Layout.fillWidth: true
                             spacing: Theme.spacingXS
                             StyledText { text: "密码"; color: Theme.surfaceText }
-                            DankTextField {
+                            DTextField {
                                 width: parent.width
                                 placeholderText: "可选"
                                 enabled: !root.newProfileAutoConfig
@@ -365,13 +366,13 @@ PluginComponent {
                     RowLayout {
                         width: parent.width
                         spacing: Theme.spacingM
-                        DankToggle {
+                        DToggle {
                             Layout.fillWidth: true
                             text: "允许漫游"
                             checked: root.newProfileAllowRoaming
                             onToggled: value => root.newProfileAllowRoaming = value
                         }
-                        DankToggle {
+                        DToggle {
                             Layout.fillWidth: true
                             text: "自动连接"
                             checked: root.newProfileAutoconnect
@@ -390,8 +391,8 @@ PluginComponent {
                     RowLayout {
                         width: parent.width
                         Item { Layout.fillWidth: true }
-                        DankButton { text: "取消"; onClicked: root.closeAddDialog() }
-                        DankButton {
+                        DButton { text: "取消"; onClicked: root.closeAddDialog() }
+                        DButton {
                             text: backend && backend.busy ? "保存中…" : "保存"
                             iconName: "save"
                             enabled: backend && !backend.busy
