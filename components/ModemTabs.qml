@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import qs.Common
 import qs.Widgets
+import qs.DCommon.Widgets
 
 // Shared tabbed panel for the SIM Network plugin.
 // Instantiated by both the Control Center detail view and the DankBar popout,
@@ -252,7 +253,7 @@ ColumnLayout {
             font.weight: Font.Medium
         }
 
-        DankButton {
+        DButton {
             visible: tabs.activeTab === 0
             text: "添加"
             iconName: "add"
@@ -264,7 +265,7 @@ ColumnLayout {
             onClicked: if (tabs.requestAddProfile) tabs.requestAddProfile()
         }
 
-        DankActionButton {
+        DActionButton {
             iconName: "refresh"
             enabled: tabs.backend && !tabs.backend.refreshing && !tabs.backend.busy
             onClicked: if (tabs.backend) tabs.backend.refresh()
@@ -345,7 +346,7 @@ ColumnLayout {
         visible: tabs.activeTab === 0
         spacing: Theme.spacingS
 
-        DankDropdown {
+        DDropdown {
             Layout.fillWidth: true
             visible: tabs.backend !== null && tabs.backend.modems.length > 1
             text: "模块设备"
@@ -421,7 +422,7 @@ ColumnLayout {
 
         // WWAN radio toggle — the master switch lives only on the network page,
         // not under every tab.
-        DankButton {
+        DButton {
             Layout.fillWidth: true
             text: tabs.backend && tabs.backend.wwanEnabled ? "关闭 WWAN（断开 4G）" : "开启 WWAN"
             buttonHeight: 32
@@ -469,7 +470,7 @@ ColumnLayout {
                 font.pixelSize: Theme.fontSizeSmall
             }
 
-            DankActionButton {
+            DActionButton {
                 iconName: tabs.editingOwnNumber ? "close" : "edit"
                 onClicked: tabs.editingOwnNumber = !tabs.editingOwnNumber
             }
@@ -480,14 +481,14 @@ ColumnLayout {
             visible: tabs.editingOwnNumber
             spacing: Theme.spacingS
 
-            DankTextField {
+            DTextField {
                 id: ownNumberField
                 Layout.fillWidth: true
                 placeholderText: "本机号码，例如 13800138000"
                 text: tabs.backend ? tabs.backend.ownNumber() : ""
             }
 
-            DankButton {
+            DButton {
                 text: "保存"
                 buttonHeight: 32
                 onClicked: {
@@ -648,7 +649,7 @@ ColumnLayout {
             Layout.fillWidth: true
             spacing: Theme.spacingS
 
-            DankButton {
+            DButton {
                 Layout.fillWidth: true
                 text: tabs.backend && tabs.backend.quotaQueryPending ? "等待回复…" : "查询运营商"
                 iconName: "sms"
@@ -656,11 +657,11 @@ ColumnLayout {
                 enabled: tabs.backend && !tabs.backend.quotaQueryPending && !tabs.backend.smsSending
                 onClicked: if (tabs.backend) tabs.backend.requestQuotaQuery()
             }
-            DankActionButton {
+            DActionButton {
                 iconName: tabs.quotaManualOpen ? "expand_less" : "edit"
                 onClicked: tabs.quotaManualOpen = !tabs.quotaManualOpen
             }
-            DankActionButton {
+            DActionButton {
                 iconName: tabs.quotaSettingsOpen ? "expand_less" : "tune"
                 onClicked: tabs.quotaSettingsOpen = !tabs.quotaSettingsOpen
             }
@@ -690,25 +691,25 @@ ColumnLayout {
             RowLayout {
                 Layout.fillWidth: true
                 spacing: Theme.spacingS
-                DankTextField {
+                DTextField {
                     Layout.fillWidth: true
                     placeholderText: "总量"
                     text: tabs.quotaTotalInput
                     onTextChanged: tabs.quotaTotalInput = text
                 }
-                DankTextField {
+                DTextField {
                     Layout.fillWidth: true
                     placeholderText: "已用"
                     text: tabs.quotaUsedInput
                     onTextChanged: tabs.quotaUsedInput = text
                 }
-                DankTextField {
+                DTextField {
                     Layout.fillWidth: true
                     placeholderText: "剩余"
                     text: tabs.quotaRemainingInput
                     onTextChanged: tabs.quotaRemainingInput = text
                 }
-                DankButton {
+                DButton {
                     text: "保存"
                     buttonHeight: 32
                     enabled: tabs.quotaTotalInput.length > 0 || tabs.quotaUsedInput.length > 0
@@ -738,7 +739,7 @@ ColumnLayout {
             RowLayout {
                 Layout.fillWidth: true
                 spacing: Theme.spacingS
-                DankTextField {
+                DTextField {
                     Layout.fillWidth: true
                     placeholderText: "10001"
                     text: tabs.backend ? tabs.backend.quotaQueryNumber : ""
@@ -748,7 +749,7 @@ ColumnLayout {
                         tabs.backend.saveQuotaSettings();
                     }
                 }
-                DankTextField {
+                DTextField {
                     Layout.fillWidth: true
                     placeholderText: "108"
                     text: tabs.backend ? tabs.backend.quotaQueryText : ""
@@ -759,7 +760,7 @@ ColumnLayout {
                     }
                 }
             }
-            DankToggle {
+            DToggle {
                 Layout.fillWidth: true
                 text: "每月自动查询一次"
                 checked: tabs.backend ? tabs.backend.quotaAutoQuery : false
@@ -804,7 +805,7 @@ ColumnLayout {
                     font.pixelSize: Theme.fontSizeSmall
                     wrapMode: Text.Wrap
                 }
-                DankActionButton {
+                DActionButton {
                     iconName: tabs.copiedKey === "wan-ipv4" ? "check" : "content_copy"
                     visible: tabs.backend && tabs.backend.wanIPv4.length > 0
                     onClicked: {
@@ -827,7 +828,7 @@ ColumnLayout {
                     font.pixelSize: Theme.fontSizeSmall
                     wrapMode: Text.Wrap
                 }
-                DankActionButton {
+                DActionButton {
                     iconName: tabs.copiedKey === "wan-ipv6" ? "check" : "content_copy"
                     visible: tabs.backend && tabs.backend.wanIPv6.length > 0
                     onClicked: {
@@ -855,7 +856,7 @@ ColumnLayout {
                     font.pixelSize: Theme.fontSizeSmall
                     wrapMode: Text.Wrap
                 }
-                DankActionButton {
+                DActionButton {
                     iconName: tabs.copiedKey === "public-ipv4" ? "check" : "content_copy"
                     visible: tabs.backend && tabs.backend.publicIPv4.length > 0
                     onClicked: {
@@ -880,7 +881,7 @@ ColumnLayout {
                     font.pixelSize: Theme.fontSizeSmall
                     wrapMode: Text.Wrap
                 }
-                DankActionButton {
+                DActionButton {
                     iconName: tabs.copiedKey === "public-ipv6" ? "check" : "content_copy"
                     visible: tabs.backend && tabs.backend.publicIPv6.length > 0
                     onClicked: {
@@ -904,7 +905,7 @@ ColumnLayout {
                     font.pixelSize: Theme.fontSizeSmall
                     wrapMode: Text.Wrap
                 }
-                DankButton {
+                DButton {
                     text: "查询公网 IP"
                     buttonHeight: 26
                     enabled: tabs.backend !== null && tabs.backend.publicIPStatus.length === 0
@@ -931,7 +932,7 @@ ColumnLayout {
                 Layout.columnSpan: 2
                 spacing: Theme.spacingS
 
-                DankButton {
+                DButton {
                     Layout.fillWidth: true
                     text: "双栈"
                     buttonHeight: 28
@@ -941,7 +942,7 @@ ColumnLayout {
                                ? Theme.onPrimary : Theme.surfaceText
                     onClicked: if (tabs.backend) tabs.backend.setIpMode("both")
                 }
-                DankButton {
+                DButton {
                     Layout.fillWidth: true
                     text: "仅 IPv4"
                     buttonHeight: 28
@@ -951,7 +952,7 @@ ColumnLayout {
                                ? Theme.onPrimary : Theme.surfaceText
                     onClicked: if (tabs.backend) tabs.backend.setIpMode("v4")
                 }
-                DankButton {
+                DButton {
                     Layout.fillWidth: true
                     text: "仅 IPv6"
                     buttonHeight: 28
@@ -1042,21 +1043,21 @@ ColumnLayout {
         visible: tabs.activeTab === 1
         spacing: Theme.spacingS
 
-        DankTextField {
+        DTextField {
             Layout.fillWidth: true
             placeholderText: "对方号码"
             text: tabs.smsRecipient
             onTextChanged: tabs.smsRecipient = text
         }
 
-        DankTextField {
+        DTextField {
             Layout.fillWidth: true
             placeholderText: "短信内容"
             text: tabs.smsText
             onTextChanged: tabs.smsText = text
         }
 
-        DankButton {
+        DButton {
             Layout.fillWidth: true
             text: tabs.backend && tabs.backend.smsSending ? "发送中…" : "发送短信"
             iconName: "send"
@@ -1094,7 +1095,7 @@ ColumnLayout {
             Layout.fillWidth: true
             spacing: Theme.spacingS
 
-            DankButton {
+            DButton {
                 Layout.fillWidth: true
                 text: {
                     const picked = tabs.backend ? tabs.backend.mmsImagePath : "";
@@ -1106,7 +1107,7 @@ ColumnLayout {
                 onClicked: if (tabs.backend) tabs.backend.pickMmsImage()
             }
 
-            DankButton {
+            DButton {
                 text: tabs.backend && tabs.backend.mmsSending ? "发送中…" : "发送彩信"
                 iconName: "send"
                 buttonHeight: 34
@@ -1173,7 +1174,7 @@ ColumnLayout {
                 color: Theme.surfaceVariantText
                 font.pixelSize: Theme.fontSizeSmall
             }
-            DankActionButton {
+            DActionButton {
                 iconName: "delete_sweep"
                 enabled: tabs.backend && tabs.backend.smsHistory.length > 0
                 onClicked: tabs.confirmClearInbox = true
@@ -1190,12 +1191,12 @@ ColumnLayout {
                 color: Theme.error
                 font.pixelSize: Theme.fontSizeSmall
             }
-            DankButton {
+            DButton {
                 text: "取消"
                 buttonHeight: 28
                 onClicked: tabs.confirmClearInbox = false
             }
-            DankButton {
+            DButton {
                 text: "清空"
                 buttonHeight: 28
                 backgroundColor: Theme.error
@@ -1212,7 +1213,7 @@ ColumnLayout {
             Layout.fillWidth: true
             spacing: Theme.spacingS
 
-            DankTextField {
+            DTextField {
                 id: smsSearchField
                 Layout.fillWidth: true
                 placeholderText: "搜索号码 / 内容 / 日期"
@@ -1223,7 +1224,7 @@ ColumnLayout {
                 }
             }
 
-            DankActionButton {
+            DActionButton {
                 iconName: "search_off"
                 visible: tabs.smsSearch.length > 0
                 onClicked: {
@@ -1239,12 +1240,12 @@ ColumnLayout {
             Layout.fillWidth: true
             spacing: Theme.spacingXS
 
-            DankActionButton {
+            DActionButton {
                 iconName: "first_page"
                 enabled: tabs.smsCurrentPage > 1
                 onClicked: tabs.smsPage = 1
             }
-            DankActionButton {
+            DActionButton {
                 iconName: "chevron_left"
                 enabled: tabs.smsCurrentPage > 1
                 onClicked: tabs.smsPage = tabs.smsCurrentPage - 1
@@ -1254,12 +1255,12 @@ ColumnLayout {
                 color: Theme.surfaceText
                 font.pixelSize: Theme.fontSizeSmall
             }
-            DankActionButton {
+            DActionButton {
                 iconName: "chevron_right"
                 enabled: tabs.smsCurrentPage < tabs.smsPageCount
                 onClicked: tabs.smsPage = tabs.smsCurrentPage + 1
             }
-            DankActionButton {
+            DActionButton {
                 iconName: "last_page"
                 enabled: tabs.smsCurrentPage < tabs.smsPageCount
                 onClicked: tabs.smsPage = tabs.smsPageCount
@@ -1272,7 +1273,7 @@ ColumnLayout {
                 color: Theme.surfaceVariantText
                 font.pixelSize: Theme.fontSizeSmall
             }
-            DankActionButton {
+            DActionButton {
                 iconName: "format_list_numbered"
                 onClicked: tabs.cycleSmsPageSize()
             }
@@ -1322,7 +1323,7 @@ ColumnLayout {
                         Layout.fillWidth: true
                         spacing: Theme.spacingS
 
-                        DankIcon {
+                        DIcon {
                             name: smsThreadCard.modelData.latest.isSubmit ? "call_made" : "call_received"
                             size: 16
                             Layout.alignment: Qt.AlignTop
@@ -1391,7 +1392,7 @@ ColumnLayout {
                             }
                         }
 
-                        DankActionButton {
+                        DActionButton {
                             iconName: tabs.isSmsThreadOpen(smsThreadCard.modelData.digits)
                                       ? "expand_less" : "expand_more"
                             Layout.alignment: Qt.AlignTop
@@ -1424,7 +1425,7 @@ ColumnLayout {
                                     anchors.margins: Theme.spacingS
                                     spacing: Theme.spacingS
 
-                                    DankIcon {
+                                    DIcon {
                                         name: smsRow.modelData.isSubmit ? "call_made" : "call_received"
                                         size: 14
                                         Layout.alignment: Qt.AlignTop
@@ -1491,7 +1492,7 @@ ColumnLayout {
                                         }
                                     }
 
-                                    DankActionButton {
+                                    DActionButton {
                                         iconName: tabs.copiedKey === smsRow.modelData.key
                                                   ? "check" : "content_copy"
                                         Layout.alignment: Qt.AlignTop
@@ -1502,7 +1503,7 @@ ColumnLayout {
                                         }
                                     }
 
-                                    DankActionButton {
+                                    DActionButton {
                                         iconName: "delete"
                                         Layout.alignment: Qt.AlignTop
                                         onClicked: if (tabs.backend)
@@ -1519,7 +1520,7 @@ ColumnLayout {
                             visible: smsThreadCard.modelData.count
                                      > tabs.smsThreadShown(smsThreadCard.modelData.digits)
 
-                            DankActionButton {
+                            DActionButton {
                                 iconName: "expand_more"
                                 onClicked: tabs.moreSmsThread(smsThreadCard.modelData.digits)
                             }
@@ -1533,7 +1534,7 @@ ColumnLayout {
                                 font.pixelSize: Theme.fontSizeSmall
                             }
                             Item { Layout.fillWidth: true }
-                            DankActionButton {
+                            DActionButton {
                                 iconName: "unfold_more"
                                 onClicked: tabs.showAllSmsThread(smsThreadCard.modelData)
                             }
@@ -1586,7 +1587,7 @@ ColumnLayout {
             Layout.fillWidth: true
             spacing: Theme.spacingXS
 
-            DankToggle {
+            DToggle {
                 Layout.fillWidth: true
                 text: "新消息弹出通知"
                 checked: tabs.backend ? tabs.backend.notifyEnabled : false
@@ -1596,7 +1597,7 @@ ColumnLayout {
                     tabs.backend.saveSimSettings();
                 }
             }
-            DankToggle {
+            DToggle {
                 Layout.fillWidth: true
                 text: "同步到 Obsidian 笔记库"
                 checked: tabs.backend ? tabs.backend.smsExportEnabled : false
@@ -1610,7 +1611,7 @@ ColumnLayout {
             RowLayout {
                 Layout.fillWidth: true
                 spacing: Theme.spacingS
-                DankTextField {
+                DTextField {
                     Layout.fillWidth: true
                     placeholderText: "本机号码标签（区分是哪个号）"
                     text: tabs.backend ? (tabs.backend.simLabelOverride || tabs.backend.simLabel()) : ""
@@ -1620,7 +1621,7 @@ ColumnLayout {
                         tabs.backend.saveSimSettings();
                     }
                 }
-                DankActionButton {
+                DActionButton {
                     iconName: "sync"
                     onClicked: if (tabs.backend) tabs.backend.exportSmsToObsidian()
                 }
@@ -1680,7 +1681,7 @@ ColumnLayout {
             Layout.fillWidth: true
             spacing: Theme.spacingS
 
-            DankTextField {
+            DTextField {
                 Layout.fillWidth: true
                 placeholderText: "号码"
                 text: tabs.dialNumber
@@ -1693,7 +1694,7 @@ ColumnLayout {
                 }
             }
 
-            DankButton {
+            DButton {
                 text: "拨打"
                 iconName: "call"
                 buttonHeight: 34
@@ -1706,7 +1707,7 @@ ColumnLayout {
             Layout.fillWidth: true
             spacing: Theme.spacingS
 
-            DankButton {
+            DButton {
                 Layout.fillWidth: true
                 text: "接听"
                 iconName: "call_received"
@@ -1715,7 +1716,7 @@ ColumnLayout {
                 onClicked: if (tabs.backend) tabs.backend.answerCall()
             }
 
-            DankButton {
+            DButton {
                 Layout.fillWidth: true
                 text: "挂断"
                 iconName: "call_end"
@@ -1727,7 +1728,7 @@ ColumnLayout {
             }
         }
 
-        DankButton {
+        DButton {
             Layout.fillWidth: true
             text: "清除"
             iconName: "call_end"
@@ -1753,7 +1754,7 @@ ColumnLayout {
             Layout.fillWidth: true
             spacing: Theme.spacingS
 
-            DankButton {
+            DButton {
                 Layout.fillWidth: true
                 text: tabs.backend && tabs.backend.gpsEnabled ? "停止定位" : "启动定位"
                 iconName: tabs.backend && tabs.backend.gpsEnabled ? "location_off" : "my_location"
@@ -1761,7 +1762,7 @@ ColumnLayout {
                 onClicked: if (tabs.backend) tabs.backend.enableLocation(!tabs.backend.gpsEnabled)
             }
 
-            DankActionButton {
+            DActionButton {
                 iconName: "refresh"
                 enabled: tabs.backend && tabs.backend.gpsEnabled
                 onClicked: if (tabs.backend) tabs.backend.refreshLocation()

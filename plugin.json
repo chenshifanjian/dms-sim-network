@@ -3,6 +3,7 @@
     "name": "SIM Network",
     "description": "管理 4G 模块：流量与实时网速、短信/彩信收发、GPS 定位、桌面通知与 Obsidian 归档",
     "version": "0.3.0",
+    "requires_dms": ">=2.0.0",
     "author": "chenshifanjian",
     "type": "composite",
     "capabilities": ["daemon", "control-center", "dankbar-widget"],

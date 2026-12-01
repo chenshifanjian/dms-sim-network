@@ -3,6 +3,7 @@ import QtQuick.Layouts
 import qs.Common
 import qs.Modules.Plugins
 import qs.Widgets
+import qs.DCommon.Widgets
 
 PluginSettings {
     id: root
@@ -103,10 +104,10 @@ PluginSettings {
             text: backend.refreshing ? "正在刷新 NetworkManager 与模块状态…" : (backend.modems.length ? "选择一个档案来连接当前模块。" : "未检测到模块，仍可管理档案。")
             color: Theme.surfaceVariantText; font.pixelSize: Theme.fontSizeSmall; wrapMode: Text.WordWrap
         }
-        DankActionButton { iconName: "refresh"; enabled: !backend.refreshing && !backend.busy; onClicked: backend.refresh() }
+        DActionButton { iconName: "refresh"; enabled: !backend.refreshing && !backend.busy; onClicked: backend.refresh() }
     }
 
-    DankDropdown {
+    DDropdown {
         visible: backend.modems.length > 1
         width: parent.width
         text: "模块设备"
@@ -128,7 +129,7 @@ PluginSettings {
     RowLayout {
         width: parent.width
         StyledText { Layout.fillWidth: true; text: "档案"; color: Theme.surfaceText; font.pixelSize: Theme.fontSizeMedium; font.weight: Font.Bold }
-        DankButton { text: "添加档案"; iconName: "add"; enabled: !backend.busy; onClicked: root.beginAdd() }
+        DButton { text: "添加档案"; iconName: "add"; enabled: !backend.busy; onClicked: root.beginAdd() }
     }
 
     Repeater {
@@ -159,8 +160,8 @@ PluginSettings {
                     text: backend.pendingUuid === modelData.uuid ? (backend.pendingAction === "disconnect" ? "断开中…" : "处理中…") : (parent.parent.connected ? "已连接" : "")
                     color: Theme.primary; font.pixelSize: Theme.fontSizeSmall
                 }
-                DankActionButton { iconName: "edit"; enabled: !backend.busy; Layout.alignment: Qt.AlignTop; onClicked: root.beginEdit(modelData) }
-                DankActionButton { iconName: "delete"; iconColor: Theme.error; enabled: !backend.busy; Layout.alignment: Qt.AlignTop; onClicked: root.deleteConfirmUuid = modelData.uuid }
+                DActionButton { iconName: "edit"; enabled: !backend.busy; Layout.alignment: Qt.AlignTop; onClicked: root.beginEdit(modelData) }
+                DActionButton { iconName: "delete"; iconColor: Theme.error; enabled: !backend.busy; Layout.alignment: Qt.AlignTop; onClicked: root.deleteConfirmUuid = modelData.uuid }
             }
         }
     }
@@ -174,8 +175,8 @@ PluginSettings {
         RowLayout {
             id: confirmRow; anchors.fill: parent; anchors.margins: Theme.spacingM
             StyledText { Layout.fillWidth: true; text: "确定删除这个 NetworkManager 档案？正在使用的连接可能中断。"; color: Theme.surfaceText; wrapMode: Text.WordWrap }
-            DankButton { text: "取消"; onClicked: root.deleteConfirmUuid = "" }
-            DankButton { text: "删除"; onClicked: backend.deleteProfile(root.deleteConfirmUuid) }
+            DButton { text: "取消"; onClicked: root.deleteConfirmUuid = "" }
+            DButton { text: "删除"; onClicked: backend.deleteProfile(root.deleteConfirmUuid) }
         }
     }
 
@@ -191,30 +192,30 @@ PluginSettings {
             columns: width >= 620 ? 2 : 1
             columnSpacing: Theme.spacingM; rowSpacing: Theme.spacingS
 
-            Column { Layout.fillWidth: true; StyledText { text: "档案名称 *"; color: Theme.surfaceText } DankTextField { id: nameInput; width: parent.width; placeholderText: "中国移动" } }
-            Column { Layout.fillWidth: true; StyledText { text: "APN *"; color: Theme.surfaceText } DankTextField { id: apnInput; width: parent.width; enabled: !root.draftAutoConfig; placeholderText: "cmnet" } }
-            DankToggle { Layout.fillWidth: true; text: "自动 APN 配置"; checked: root.draftAutoConfig; onToggled: value => root.draftAutoConfig = value }
-            DankToggle { Layout.fillWidth: true; text: "允许漫游"; checked: root.draftAllowRoaming; onToggled: value => root.draftAllowRoaming = value }
-            Column { Layout.fillWidth: true; StyledText { text: "用户名"; color: Theme.surfaceText } DankTextField { id: usernameInput; width: parent.width; enabled: !root.draftAutoConfig; placeholderText: "可选" } }
+            Column { Layout.fillWidth: true; StyledText { text: "档案名称 *"; color: Theme.surfaceText } DTextField { id: nameInput; width: parent.width; placeholderText: "中国移动" } }
+            Column { Layout.fillWidth: true; StyledText { text: "APN *"; color: Theme.surfaceText } DTextField { id: apnInput; width: parent.width; enabled: !root.draftAutoConfig; placeholderText: "cmnet" } }
+            DToggle { Layout.fillWidth: true; text: "自动 APN 配置"; checked: root.draftAutoConfig; onToggled: value => root.draftAutoConfig = value }
+            DToggle { Layout.fillWidth: true; text: "允许漫游"; checked: root.draftAllowRoaming; onToggled: value => root.draftAllowRoaming = value }
+            Column { Layout.fillWidth: true; StyledText { text: "用户名"; color: Theme.surfaceText } DTextField { id: usernameInput; width: parent.width; enabled: !root.draftAutoConfig; placeholderText: "可选" } }
             Column {
                 Layout.fillWidth: true
                 StyledText { text: root.editingUuid ? "密码（留空表示不修改）" : "密码"; color: Theme.surfaceText }
-                DankTextField { id: passwordInput; width: parent.width; enabled: !root.draftAutoConfig; echoMode: TextInput.Password; placeholderText: "可选"; onTextChanged: root.draftPasswordChanged = true }
+                DTextField { id: passwordInput; width: parent.width; enabled: !root.draftAutoConfig; echoMode: TextInput.Password; placeholderText: "可选"; onTextChanged: root.draftPasswordChanged = true }
             }
-            DankToggle { Layout.fillWidth: true; text: "自动连接"; checked: root.draftAutoconnect; onToggled: value => root.draftAutoconnect = value }
-            Column { Layout.fillWidth: true; StyledText { text: "自动连接优先级"; color: Theme.surfaceText } DankTextField { id: priorityInput; width: parent.width; placeholderText: "0"; validator: IntValidator {} } }
-            DankDropdown { Layout.fillWidth: true; text: "计费网络"; options: ["unknown", "yes", "no"]; currentValue: root.draftMetered; onValueChanged: value => root.draftMetered = value }
+            DToggle { Layout.fillWidth: true; text: "自动连接"; checked: root.draftAutoconnect; onToggled: value => root.draftAutoconnect = value }
+            Column { Layout.fillWidth: true; StyledText { text: "自动连接优先级"; color: Theme.surfaceText } DTextField { id: priorityInput; width: parent.width; placeholderText: "0"; validator: IntValidator {} } }
+            DDropdown { Layout.fillWidth: true; text: "计费网络"; options: ["unknown", "yes", "no"]; currentValue: root.draftMetered; onValueChanged: value => root.draftMetered = value }
             Item { Layout.fillWidth: true; implicitHeight: 1 }
-            Column { Layout.fillWidth: true; StyledText { text: "网络 ID（MCC/MNC）"; color: Theme.surfaceText } DankTextField { id: networkInput; width: parent.width; placeholderText: "可选"; validator: RegularExpressionValidator { regularExpression: /\d{0,6}/ } } }
-            Column { Layout.fillWidth: true; StyledText { text: "MTU"; color: Theme.surfaceText } DankTextField { id: mtuInput; width: parent.width; placeholderText: "自动"; validator: IntValidator { bottom: 1 } } }
+            Column { Layout.fillWidth: true; StyledText { text: "网络 ID（MCC/MNC）"; color: Theme.surfaceText } DTextField { id: networkInput; width: parent.width; placeholderText: "可选"; validator: RegularExpressionValidator { regularExpression: /\d{0,6}/ } } }
+            Column { Layout.fillWidth: true; StyledText { text: "MTU"; color: Theme.surfaceText } DTextField { id: mtuInput; width: parent.width; placeholderText: "自动"; validator: IntValidator { bottom: 1 } } }
         }
 
         RowLayout {
             width: parent.width
-            DankButton { visible: !!root.editingUuid; text: "清除密码"; onClicked: { passwordInput.text = ""; root.draftPasswordChanged = true; } }
+            DButton { visible: !!root.editingUuid; text: "清除密码"; onClicked: { passwordInput.text = ""; root.draftPasswordChanged = true; } }
             Item { Layout.fillWidth: true }
-            DankButton { text: "取消"; onClicked: root.editorOpen = false }
-            DankButton { text: backend.busy ? "保存中…" : "保存"; iconName: "save"; enabled: !backend.busy; onClicked: root.saveDraft() }
+            DButton { text: "取消"; onClicked: root.editorOpen = false }
+            DButton { text: backend.busy ? "保存中…" : "保存"; iconName: "save"; enabled: !backend.busy; onClicked: root.saveDraft() }
         }
     }
 }
